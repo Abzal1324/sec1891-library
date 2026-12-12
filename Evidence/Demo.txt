@@ -1,0 +1,12 @@
+BEGIN
+DROP TABLE
+SELECT 1
+INSERT 0 1
+SELECT 1
+DELETE 1
+COMMIT
+ input_phone  |     input_email      |        phone_hex         |        email_hex         |    phone     |        email         
+--------------+----------------------+--------------------------+--------------------------+--------------+----------------------
+ +70000000099 | demo@example.invalid | c30d0409030297a160179f81 | c30d040903023a8bdd97411d | +70000000099 | demo@example.invalid
+(1 row)
+

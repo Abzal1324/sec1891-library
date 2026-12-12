@@ -1,0 +1,52 @@
+T1 / sl_dan
+SELECT count(*) AS books, count(*) FILTER(WHERE available) AS free FROM lib.catalog;
+ books | free 
+-------+------
+     6 |    4
+(1 row)
+
+T2 / sl_dan
+SELECT phone_enc FROM lib.reader;
+ERROR:  permission denied for table reader
+T3 / sl_dan
+SELECT * FROM lib.contacts(1,'invalid');
+ERROR:  permission denied for function contacts
+T4 / sl_dan
+UPDATE lib.loan SET returned='2026-12-10' WHERE id=2;
+ERROR:  permission denied for table loan
+T5 / sl_ben
+UPDATE lib.loan SET returned='2026-12-10' WHERE id=2 AND returned IS NULL;
+UPDATE 1
+T6 / sl_ada
+SELECT actor,action,loan_id,new_return FROM lib.audit_log ORDER BY event_id DESC LIMIT 1;
+ actor  | action | loan_id | new_return 
+--------+--------+---------+------------
+ sl_ben | UPDATE |       2 | 2026-12-10
+(1 row)
+
+T7 / sl_ben
+DELETE FROM lib.audit_log WHERE event_id=1;
+ERROR:  permission denied for table audit_log
+T8 / sl_ada
+SELECT * FROM lib.contacts(1,'invalid');
+ERROR:  Wrong key or corrupt data
+CONTEXT:  SQL function "contacts" statement 1
+T9 / sl_ada
+SELECT * FROM lib.contacts(1,(SELECT k FROM exam_key));
+CREATE TABLE
+COPY 1
+    phone     |       email        
+--------------+--------------------
+ +70000000001 | r1@example.invalid
+(1 row)
+
+T10 / sl_ada
+SELECT id, left(encode(phone_enc,'hex'),24) AS phone_hex,  left(encode(email_enc,'hex'),24) AS email_hex FROM lib.reader ORDER BY id;
+ id |        phone_hex         |        email_hex         
+----+--------------------------+--------------------------
+  1 | c30d04090302cd0429b2a45a | c30d040903029173fc33d14d
+  2 | c30d0409030229b758ae406d | c30d040903026acb9f46d633
+  3 | c30d04090302b61571814a2b | c30d0409030200a444347243
+  4 | c30d040903025b92114c5dd9 | c30d040903027a3d911b2f40
+(4 rows)
+

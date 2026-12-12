@@ -1,0 +1,12 @@
+BEGIN;
+REVOKE ALL ON SCHEMA lib FROM PUBLIC;
+REVOKE ALL ON ALL TABLES IN SCHEMA lib FROM PUBLIC;
+GRANT USAGE ON SCHEMA lib TO sl_admin,sl_staff,sl_view;
+GRANT SELECT ON lib.catalog TO sl_view,sl_staff,sl_admin;
+GRANT SELECT ON lib.cards,lib.loan TO sl_staff,sl_admin;
+GRANT INSERT(reader_id,book_id,issued),UPDATE(returned) ON lib.loan TO sl_staff;
+GRANT USAGE ON SEQUENCE lib.loan_id_seq TO sl_staff,sl_admin;
+GRANT SELECT,INSERT,UPDATE,DELETE ON lib.book,lib.reader,lib.loan TO sl_admin;
+GRANT SELECT ON lib.audit_log TO sl_admin;
+GRANT EXECUTE ON FUNCTION lib.contacts(int,text) TO sl_admin;
+COMMIT;

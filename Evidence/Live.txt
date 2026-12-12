@@ -1,0 +1,10 @@
+BEGIN
+UPDATE 1
+UPDATE 1
+COMMIT
+ event_id | actor  | action | loan_id | old_return | new_return 
+----------+--------+--------+---------+------------+------------
+        7 | sl_ben | UPDATE |       3 | 2026-12-11 | 
+        6 | sl_ben | UPDATE |       3 |            | 2026-12-11
+(2 rows)
+
